@@ -26,15 +26,39 @@ export interface RevenueData {
   payments: number
 }
 
-export function authenticateAdmin(email: string, password: string): AdminUser {
-  // DEV: Auth totalement permissive, accepte tout email/mdp
-  return {
-    id: "admin-dev",
-    email,
-    name: email.split("@")[0] || "Admin",
+// Données de démonstration pour l'admin
+export const adminUsers: AdminUser[] = [
+  {
+    id: "admin-1",
+    email: "admin@immobilier-premium.fr",
+    name: "Nicolas Suzanne",
     role: "admin",
-    avatar: undefined,
+  },
+  {
+    id: "manager-1",
+    email: "manager@immobilier-premium.fr",
+    name: "Nicolas Suzanne",
+    role: "manager",
+  },
+]
+
+// Données de revenus pour les graphiques
+export const revenueData: RevenueData[] = [
+  { month: "Jan", revenue: 15600, payments: 13 },
+  { month: "Fév", revenue: 18200, payments: 15 },
+  { month: "Mar", revenue: 16800, payments: 14 },
+  { month: "Avr", revenue: 19400, payments: 16 },
+  { month: "Mai", revenue: 17200, payments: 14 },
+  { month: "Jun", revenue: 20100, payments: 17 },
+]
+
+// Fonctions utilitaires pour l'admin
+export function authenticateAdmin(email: string, password: string): AdminUser | null {
+  const admin = adminUsers.find((a) => a.email === email)
+  if (admin && password === "admin123") {
+    return admin
   }
+  return null
 }
 
 export function getDashboardStats(): DashboardStats {

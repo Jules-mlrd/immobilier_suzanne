@@ -37,49 +37,49 @@ export default function HomePage() {
   // Images pour la galerie - mélange de différents biens
   const galleryImages = [
     {
-      src: "/test-0.png",
+      src: "/salon_moderne.jpg",
       alt: "Salon moderne avec vue panoramique",
       title: "Salon moderne",
       propertyId: 1,
     },
     {
-      src: "/test-1.png",
+      src: "/cuisine_equipee.jpg",
       alt: "Cuisine design contemporaine",
       title: "Cuisine équipée",
       propertyId: 2,
     },
     {
-      src: "/test-0.png",
+      src: "/Chambre_parentale.jpg",
       alt: "Chambre élégante et lumineuse",
       title: "Chambre parentale",
       propertyId: 6,
     },
     {
-      src: "/test-1.png",
+      src: "/terrasse.jpeg",
       alt: "Terrasse avec vue sur Paris",
       title: "Terrasse panoramique",
       propertyId: 6,
     },
     {
-      src: "/test-0.png",
+      src: "/jardin.jpg",
       alt: "Jardin privatif verdoyant",
       title: "Jardin privé",
       propertyId: 2,
     },
     {
-      src: "/test-1.png",
+      src: "/loft.png",
       alt: "Loft industriel moderne",
       title: "Espace loft",
       propertyId: 4,
     },
     {
-      src: "/test-0.png",
+      src: "/sdb.png",
       alt: "Salle de bain en marbre",
       title: "Salle de bain",
       propertyId: 6,
     },
     {
-      src: "/test-1.png",
+      src: "/balcon.jpeg",
       alt: "Balcon parisien charmant",
       title: "Balcon parisien",
       propertyId: 1,
@@ -145,7 +145,7 @@ export default function HomePage() {
           <AnimatedSection className="text-center mb-16">
             <h2 className="text-4xl font-light mb-4 text-gray-900">Nos services</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Une expertise reconnue au service de vos projets immobiliers
+              Présentation des biens disponibles et gestion des locataires.
             </p>
           </AnimatedSection>
 
@@ -158,7 +158,7 @@ export default function HomePage() {
                 Location résidentielle
               </h3>
               <p className="text-gray-600 leading-relaxed transition-all duration-300 group-hover:text-gray-800">
-                Appartements et maisons soigneusement sélectionnés dans les meilleurs quartiers
+                Appartements et chambres confortables et bien situés autour de Toulouse.
               </p>
             </div>
 
@@ -170,10 +170,10 @@ export default function HomePage() {
                 <Users className="w-8 h-8 text-white transition-transform duration-300 group-hover:rotate-12" />
               </div>
               <h3 className="text-2xl font-light mb-4 transition-colors duration-300 group-hover:text-black">
-                Accompagnement personnalisé
+                Gestion directe
               </h3>
               <p className="text-gray-600 leading-relaxed transition-all duration-300 group-hover:text-gray-800">
-                Un conseiller dédié pour vous accompagner dans toutes vos démarches
+                Un contact unique et réactif pour simplifier vos échanges et démarches.
               </p>
             </div>
 
@@ -188,7 +188,7 @@ export default function HomePage() {
                 Garantie qualité
               </h3>
               <p className="text-gray-600 leading-relaxed transition-all duration-300 group-hover:text-gray-800">
-                Tous nos biens sont vérifiés et répondent à nos standards d'excellence
+                Des biens soignés, fonctionnels et prêts à accueillir vos projets sur le long terme.
               </p>
             </div>
           </AnimatedSection>
@@ -198,11 +198,15 @@ export default function HomePage() {
       {/* Featured Properties */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <AnimatedSection className="text-center mb-12">
-            <h1 className="text-5xl font-light mb-4 text-gray-900">Trouvez votre logement autour de Toulouse</h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Studios, appartements et colocs à louer à Colomiers, Bellefontaine et dans les quartiers proches de Toulouse. Des logements modernes, pratiques et bien situés, pensés pour votre confort et votre mobilité.
+          <AnimatedSection className="flex flex-col items-center text-center mb-12">
+            <h1 className="text-5xl font-light mb-4 text-gray-900 leading-tight max-w-3xl">
+              Trouvez votre logement autour de Toulouse
+            </h1>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-2">
+              Studios, appartements et colocs à louer à Colomiers, Bellefontaine et dans les quartiers proches de Toulouse.<br />
+              Des logements modernes, pratiques et bien situés, pensés pour votre confort et votre mobilité.
             </p>
+            <div className="h-1 w-24 bg-black rounded-full mt-4 mb-2 opacity-20" />
           </AnimatedSection>
 
           <AnimatedSection stagger className="grid md:grid-cols-3 gap-8">
@@ -262,13 +266,17 @@ export default function HomePage() {
       {/* Carte interactive */}
       <section className="py-12">
         <div className="container mx-auto px-4">
-          <AnimatedSection className="mb-8">
-            <h2 className="text-3xl font-light mb-6 text-gray-900">Explorez nos logements sur la carte</h2>
-            <p className="text-gray-600 mb-4 max-w-2xl mx-auto">
-              Visualisez la localisation de tous nos studios, appartements et colocs autour de Toulouse, Colomiers, Bellefontaine et quartiers proches. Cliquez sur un marqueur pour voir le détail du logement.
+          <AnimatedSection className="flex flex-col items-center text-center mb-10">
+            <h2 className="text-3xl font-light mb-6 text-gray-900 leading-tight max-w-4xl">
+              Explorez nos logements sur la carte
+            </h2>
+            <p className="text-gray-600 mb-6 max-w-4xl mx-auto text-lg">
+              Visualisez la localisation de tous nos studios, appartements et colocs autour de Toulouse, Colomiers, Bellefontaine et quartiers proches.<br />
+              Cliquez sur un marqueur pour voir le détail du logement.
             </p>
-            <MapBiens />
+            <div className="h-1 w-20 bg-black rounded-full mt-2 mb-4 opacity-20" />
           </AnimatedSection>
+          <MapBiens />
         </div>
       </section>
 

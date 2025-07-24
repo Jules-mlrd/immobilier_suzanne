@@ -151,7 +151,7 @@ export default function TenantDetailPage() {
             <div className="flex items-center space-x-4">
               <Link href="/" className="flex items-center space-x-2 group">
                 <Home className="w-6 h-6 text-black transition-all duration-300 group-hover:scale-110" />
-                <span className="text-lg font-medium text-black">Suzanne Immobilier</span>
+                <span className="text-lg font-medium text-black">Immobilier Premium</span>
               </Link>
               <div className="text-gray-300">|</div>
               <h1 className="text-xl font-semibold text-gray-900">
@@ -212,7 +212,7 @@ export default function TenantDetailPage() {
             <CardContent className="p-6">
               <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-6">
                 <Avatar className="w-20 h-20">
-                  <AvatarImage src={tenant.avatar || (tenant.id % 2 === 0 ? "/test-0.png" : "/test-1.png")} />
+                  <AvatarImage src={tenant.avatar || "/placeholder.svg"} />
                   <AvatarFallback className="text-xl">
                     {tenant.firstName[0]}
                     {tenant.lastName[0]}

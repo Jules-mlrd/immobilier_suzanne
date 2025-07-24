@@ -119,7 +119,7 @@ export default function TenantsManagementPage() {
             <div className="flex items-center space-x-4">
               <Link href="/" className="flex items-center space-x-2 group">
                 <Home className="w-6 h-6 text-black transition-all duration-300 group-hover:scale-110" />
-                <span className="text-lg font-medium text-black">Suzanne Immobilier</span>
+                <span className="text-lg font-medium text-black">Immobilier Premium</span>
               </Link>
               <div className="text-gray-300">|</div>
               <h1 className="text-xl font-semibold text-gray-900">Gestion des Locataires</h1>
@@ -324,7 +324,7 @@ export default function TenantsManagementPage() {
                         <TableCell>
                           <div className="flex items-center space-x-3">
                             <Avatar>
-                              <AvatarImage src={tenant.avatar || (tenant.id % 2 === 0 ? "/test-0.png" : "/test-1.png")} />
+                              <AvatarImage src={tenant.avatar || "/placeholder.svg"} />
                               <AvatarFallback>
                                 {tenant.firstName[0]}
                                 {tenant.lastName[0]}
