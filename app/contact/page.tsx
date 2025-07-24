@@ -130,7 +130,7 @@ export default function ContactPage() {
                             Adresse
                           </h4>
                           <p className="text-gray-600 transition-colors duration-300 group-hover:text-gray-800">
-                            123 Avenue des Champs-Élysées
+                            123 xxxxxxxxxxxxxxxx
                             <br />
                             75008 Paris, France
                           </p>
@@ -190,7 +190,7 @@ export default function ContactPage() {
                         <MapPin className="w-12 h-12 mx-auto mb-2 transition-transform duration-300 group-hover:rotate-12" />
                         <p className="transition-colors duration-300 group-hover:text-gray-700">Plan interactif</p>
                         <p className="text-sm transition-colors duration-300 group-hover:text-gray-600">
-                          123 Avenue des Champs-Élysées
+                          Avenue xxxxxxx
                         </p>
                       </div>
                     </div>

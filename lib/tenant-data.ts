@@ -199,21 +199,11 @@ export function getMaintenanceByTenantId(tenantId: string): Maintenance[] {
   return maintenanceRequests.filter((req) => req.tenantId === tenantId)
 }
 
-export function authenticateTenant(email: string, password: string): Tenant {
-  // DEV: Auth totalement permissive, accepte tout email/mdp
-  return {
-    id: "tenant-dev",
-    firstName: email.split("@")[0] || "Locataire",
-    lastName: "Test",
-    email,
-    phone: "",
-    propertyId: 0,
-    propertyTitle: "",
-    rentAmount: 0,
-    deposit: 0,
-    leaseStart: "",
-    leaseEnd: "",
-    status: "active",
-    avatar: undefined,
+export function authenticateTenant(email: string, password: string): Tenant | null {
+  // Simulation d'authentification - en production, utiliser une vraie base de données
+  const tenant = tenants.find((t) => t.email === email)
+  if (tenant && password === "demo123") {
+    return tenant
   }
+  return null
 }

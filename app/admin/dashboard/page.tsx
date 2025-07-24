@@ -15,6 +15,7 @@ import {
   getTenantsWithPaymentStatus,
   getMaintenanceWithTenantInfo,
   getPaymentsWithTenantInfo,
+  revenueData,
 } from "@/lib/admin-data"
 import AnimatedSection from "@/components/animated-section"
 
@@ -65,13 +66,8 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-4">
-              <h1 className="text-xl font-semibold text-gray-900">Dashboard Administrateur</h1>
-            </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600">Bonjour, {admin.name}</span>
-            </div>
+          <div className="flex justify-center items-center h-16">
+            <h1 className="text-xl font-semibold text-gray-900">Dashboard Administrateur</h1>
           </div>
         </div>
       </header>
@@ -115,7 +111,20 @@ export default function AdminDashboard() {
 
         {/* Key Metrics */}
         <AnimatedSection className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" stagger>
-          {/* Carte Propriétés supprimée car stats.totalProperties n'existe pas */}
+          <Card className="card-hover">
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <Building className="w-6 h-6 text-blue-600" />
+                </div>
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-600">Propriétés</p>
+                  <p className="text-2xl font-bold text-gray-900">{stats.totalProperties}</p>
+                  <p className="text-xs text-green-600">+2 ce mois</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           <Card className="card-hover">
             <CardContent className="p-6">
@@ -171,7 +180,15 @@ export default function AdminDashboard() {
                 <CardTitle>Évolution des Revenus</CardTitle>
               </CardHeader>
               <CardContent>
-                {/* Graphique désactivé car revenueData n'est plus disponible */}
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart data={revenueData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="month" />
+                    <YAxis />
+                    <Tooltip formatter={(value) => [`${value}€`, "Revenus"]} />
+                    <Line type="monotone" dataKey="revenue" stroke="#000000" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
               </CardContent>
             </Card>
           </AnimatedSection>
@@ -225,17 +242,10 @@ export default function AdminDashboard() {
                       className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
                     >
                       <Avatar className="w-10 h-10">
-                        <AvatarImage
-                          src={
-                            tenant.avatar ||
-                            (typeof tenant.id === "number" && tenant.id % 2 === 0
-                              ? "/test-0.png"
-                              : "/test-1.png")
-                          }
-                        />
+                        <AvatarImage src={tenant.avatar || "/placeholder.svg"} />
                         <AvatarFallback>
-                          {tenant.firstName?.[0]}
-                          {tenant.lastName?.[0]}
+                          {tenant.firstName[0]}
+                          {tenant.lastName[0]}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0">
