@@ -164,7 +164,7 @@ export default function AdminDashboard() {
                 </div>
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-600">Taux d'Occupation</p>
-                  <p className="text-2xl font-bold text-gray-900">{stats.occupancyRate}%</p>
+                  <p className="text-2xl font-bold text-gray-900">{Math.round(stats.occupancyRate)}&nbsp;%</p>
                   <p className="text-xs text-green-600">Excellent</p>
                 </div>
               </div>
