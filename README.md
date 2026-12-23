@@ -1,11 +1,11 @@
 <p align="center">
-  <img src=".github/assets/banner.jpg" alt="Suzanne Immobilier, a website for a rental agency" width="100%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.webp"><img src=".github/assets/banner-light.webp" alt="Suzanne Immobilier, a website for a rental agency" width="100%"></picture>
 </p>
 
 A website I built as a **freelance project** in 2025 for a rental agency. It covers the three people who use an
 agency's site: visitors looking for a flat, tenants managing their lease, and the agency running its portfolio.
 
-![Home, listings, property page and tenant area](.github/assets/screens.jpg)
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens-dark.webp"><img src=".github/assets/screens-light.webp" alt="Home, listings, property page and tenant area"></picture>
 
 ## Features
 
